@@ -694,6 +694,11 @@ main, .nav, .footer { position: relative; z-index: 2; }
 /* ---------- 9. CARDS ---------- */
 .cards { display: grid; gap: 20px; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+/* A lone last card in a 3-column row stretches across the row */
+.wrap:has(> .grid-3) { container-type: inline-size; }
+@container (min-width: 970px) {
+  .grid-3 > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+}
 
 .card {
   position: relative;
